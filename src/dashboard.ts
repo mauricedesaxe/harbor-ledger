@@ -1,5 +1,7 @@
 import type { Invoice } from './invoices';
 import { formatUsd } from './money';
+import { paidRevenueByMonth } from './revenue';
+import { renderRevenue } from './revenueChart';
 
 const STATUS_LABEL: Record<Invoice['status'], string> = {
   paid: 'Paid',
@@ -27,7 +29,12 @@ function row(invoice: Invoice): HTMLTableRowElement {
   return tr;
 }
 
-export function renderDashboard(root: HTMLElement, invoices: Invoice[]): void {
+export interface DashboardData {
+  invoices: Invoice[];
+  endMonth: string;
+}
+
+export function renderDashboard(root: HTMLElement, { invoices, endMonth }: DashboardData): void {
   const header = document.createElement('header');
   const title = document.createElement('h1');
   title.textContent = 'Harbor Ledger';
@@ -54,7 +61,7 @@ export function renderDashboard(root: HTMLElement, invoices: Invoice[]): void {
   const scroll = document.createElement('div');
   scroll.className = 'table-scroll';
   scroll.append(table);
-  main.append(scroll);
+  main.append(renderRevenue(paidRevenueByMonth(invoices, endMonth)), scroll);
 
   const footer = document.createElement('footer');
   footer.textContent =
