@@ -1,0 +1,83 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: #1d2a33;
+  background: #f4f7f8;
+}
+
+body {
+  margin: 0;
+}
+
+#app {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 24px 16px 40px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+header p {
+  margin: 4px 0 20px;
+  color: #506270;
+}
+
+.table-scroll {
+  overflow-x: auto;
+  background: #fff;
+  border: 1px solid #d5dee3;
+  border-radius: 8px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+th,
+td {
+  padding: 10px 12px;
+  text-align: left;
+  white-space: nowrap;
+  border-bottom: 1px solid #e6ecef;
+}
+
+th {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #506270;
+  background: #f9fbfc;
+}
+
+td.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.status {
+  font-weight: 600;
+}
+
+.status-paid {
+  color: #1d6b43;
+}
+
+.status-open {
+  color: #3d5a80;
+}
+
+.status-overdue {
+  color: #a4342a;
+}
+
+footer {
+  margin-top: 20px;
+  font-size: 0.85rem;
+  color: #506270;
+  line-height: 1.5;
+}
